@@ -1,0 +1,12 @@
+syntax = "proto3";
+
+package echo;
+
+message Payload {
+  bytes data = 1;
+}
+
+service Echo {
+  rpc Call(Payload) returns (Payload);
+  rpc Stream(stream Payload) returns (stream Payload);
+}

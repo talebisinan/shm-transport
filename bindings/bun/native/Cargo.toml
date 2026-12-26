@@ -1,0 +1,28 @@
+[package]
+name = "shm-transport-bun"
+version = "0.1.0"
+edition = "2024"
+description = "The Node-API module that the TypeScript side loads"
+license = "MIT"
+publish = false
+
+[lib]
+name = "shm_transport_bun"
+crate-type = ["cdylib"]
+test = false
+doctest = false
+
+[dependencies]
+napi = { version = "3.18", default-features = false, features = ["dyn-symbols", "napi6"] }
+napi-derive = { version = "3.9", default-features = false }
+shm-transport = { path = "../../.." }
+
+[build-dependencies]
+napi-build = "2"
+
+[lints.rust]
+unsafe_op_in_unsafe_fn = "deny"
+missing_docs = "warn"
+
+[lints.clippy]
+undocumented_unsafe_blocks = "warn"

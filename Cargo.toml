@@ -1,0 +1,32 @@
+[package]
+name = "shm-transport"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.88"
+description = "Request/response messaging over shared memory, between processes and containers on one Linux machine"
+license = "MIT"
+repository = "https://github.com/talebisinan/shm-transport"
+readme = "README.md"
+keywords = ["shared-memory", "ipc", "rpc", "linux", "bun"]
+publish = false
+
+[dependencies]
+libc = "0.2"
+
+[target.'cfg(loom)'.dependencies]
+loom = "0.7"
+
+[lints.rust]
+unexpected_cfgs = { level = "warn", check-cfg = ["cfg(loom)"] }
+unsafe_op_in_unsafe_fn = "deny"
+missing_docs = "warn"
+
+[lints.clippy]
+undocumented_unsafe_blocks = "warn"
+
+[profile.release]
+lto = "thin"
+codegen-units = 1
+
+[workspace]
+members = ["bindings/bun/native"]

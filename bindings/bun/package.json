@@ -1,0 +1,21 @@
+{
+  "name": "shm-transport",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Request/response messaging over shared memory, for Bun",
+  "license": "MIT",
+  "repository": { "type": "git", "url": "git+https://github.com/talebisinan/shm-transport.git", "directory": "bindings/bun" },
+  "type": "module",
+  "module": "src/index.ts",
+  "types": "src/index.ts",
+  "scripts": {
+    "build": "cargo build --release --package shm-transport-bun && install -D ../../target/release/libshm_transport_bun.so lib/shm_transport_bun.node",
+    "check": "tsc --noEmit",
+    "test": "bun test",
+    "bench": "bun bench/bench.ts"
+  },
+  "devDependencies": {
+    "@types/bun": "^1.4.5",
+    "typescript": "^5.9.0"
+  }
+}

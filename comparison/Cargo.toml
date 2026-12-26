@@ -1,0 +1,31 @@
+[package]
+name = "comparison"
+version = "0.1.0"
+edition = "2024"
+description = "Measures other libraries with the benchmark of shm-transport"
+publish = false
+
+# Its many dependencies stay out of the lock file of `shm-transport`.
+[workspace]
+
+[dependencies]
+futures = "0.3"
+hyper-util = "0.1"
+iceoryx2 = "0.10"
+prost = "0.14"
+rusteron-client = { version = "0.3", features = ["static"] }
+rusteron-media-driver = { version = "0.3", features = ["static"] }
+shm-transport = { path = ".." }
+tokio = { version = "1", features = ["macros", "net", "rt", "sync"] }
+tokio-stream = { version = "0.1", features = ["net"] }
+tonic = "0.14"
+tonic-prost = "0.14"
+tower = "0.5"
+
+[build-dependencies]
+protoc-bin-vendored = "3"
+tonic-prost-build = "0.14"
+
+[profile.release]
+lto = "thin"
+codegen-units = 1
